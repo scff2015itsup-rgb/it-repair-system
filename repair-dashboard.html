@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM-IT-03 — รายการซ่อมทั้งหมด</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a56db;--primary-dark:#1340a8;--primary-light:#e8f0fe;
+  --success:#059669;--success-light:#d1fae5;--success-border:#6ee7b7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --orange:#d97706;--orange-light:#fffbeb;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;
+  --border:#e5e7eb;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+}
+body{font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#f0f4ff,#fafbff 50%,#f5f0ff);min-height:100vh;color:var(--gray-900);line-height:1.6}
+.nav{background:white;border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1200px;margin:0 auto;padding:.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-brand{font-size:1rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:8px}
+.nav-brand span{font-size:.78rem;color:var(--gray-500);font-weight:400}
+.nav-menu{display:flex;gap:4px;flex-wrap:wrap}
+.nav-item{display:inline-flex;align-items:center;gap:6px;padding:.42rem .85rem;border-radius:8px;font-size:.84rem;font-weight:600;color:var(--gray-600);text-decoration:none;cursor:pointer;border:none;background:transparent;font-family:'Sarabun',sans-serif;transition:all .2s}
+.nav-item:hover{background:var(--gray-100);color:var(--gray-900)}
+.nav-item.active{background:var(--primary-light);color:var(--primary)}
+.nav-item.cta{background:var(--primary);color:white}
+.nav-item.cta:hover{background:var(--primary-dark)}
+.page{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem}
+.page-header h1{font-size:1.3rem;font-weight:700}
+.page-header p{color:var(--gray-500);font-size:.82rem;margin-top:2px}
+.config-bar{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.config-bar label{font-size:.8rem;color:var(--gray-500);font-weight:600;white-space:nowrap}
+.config-bar input{font-family:monospace;font-size:.8rem;padding:.4rem .75rem;border:1.5px solid var(--gray-200);border-radius:7px;flex:1;min-width:200px;background:var(--gray-50);outline:none;transition:all .2s}
+.config-bar input:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.85rem;margin-bottom:1.25rem}
+.stat-card{background:white;border-radius:var(--radius);padding:.9rem 1.1rem;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-total::before{background:var(--primary)}
+.stat-inprog::before{background:var(--orange)}
+.stat-done::before{background:var(--success)}
+.stat-high::before{background:var(--danger)}
+.stat-kpi::before{background:var(--purple)}
+.stat-num{font-size:1.6rem;font-weight:700;line-height:1.1}
+.stat-label{font-size:.75rem;color:var(--gray-500);margin-top:3px}
+.stat-sub{font-size:.7rem;margin-top:2px;font-weight:600}
+.stat-total .stat-num{color:var(--primary)}
+.stat-inprog .stat-num{color:var(--orange)}
+.stat-done .stat-num{color:var(--success)}
+.stat-high .stat-num{color:var(--danger)}
+.stat-kpi .stat-num{color:var(--purple)}
+.stat-kpi .stat-sub{color:var(--purple)}
+.filter-bar{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap}
+.search-input{font-family:'Sarabun',sans-serif;font-size:.84rem;padding:.4rem .85rem;border:1.5px solid var(--border);border-radius:8px;background:white;outline:none;min-width:200px;flex:1;transition:all .2s}
+.search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,.08)}
+.filter-select{font-family:'Sarabun',sans-serif;font-size:.82rem;padding:.4rem .7rem;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--gray-700);outline:none;cursor:pointer}
+.filter-select:focus{border-color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.42rem .9rem;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;white-space:nowrap}
+.btn-outline{background:white;color:var(--gray-700);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--gray-50)}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+.kpi-legend{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem;font-size:.76rem;color:var(--gray-500)}
+.kpi-dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:middle}
+.table-wrap{background:white;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow-md);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:950px}
+thead tr{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+thead th{color:white;font-weight:600;padding:.7rem .85rem;text-align:left;white-space:nowrap;font-size:.78rem}
+tbody tr{border-bottom:1px solid var(--gray-100);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#f8faff}
+tbody td{padding:.58rem .85rem;vertical-align:middle}
+.doc-num{font-family:monospace;font-weight:700;color:var(--primary);font-size:.87rem;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.badge-inprog{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.badge-done{background:var(--success-light);color:#065f46;border:1px solid var(--success-border)}
+.badge-lv3{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5}
+.badge-lv2{background:#fffbeb;color:#d97706;border:1px solid #fcd34d}
+.badge-lv1{background:#f0fdf4;color:#16a34a;border:1px solid #86efac}
+.days-badge{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:700;font-family:monospace}
+.days-ok{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.days-warn{background:#fffbeb;color:#d97706;border:1px solid #fcd34d}
+.days-over{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5}
+.days-pending{background:var(--gray-100);color:var(--gray-500);border:1px solid var(--gray-200);font-family:'Sarabun',sans-serif;font-size:.7rem}
+.cell-sm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.action-cell{display:flex;flex-direction:column;gap:3px}
+.btn-action{font-family:'Sarabun',sans-serif;font-size:.71rem;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;border:none;transition:all .15s;white-space:nowrap}
+.btn-done-a{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.btn-done-a:hover{background:#a7f3d0}
+.btn-tech-a{background:var(--primary-light);color:var(--primary);border:1px solid #93c5fd}
+.btn-tech-a:hover{background:#bfdbfe}
+.btn-print-a{background:var(--gray-100);color:var(--gray-700);border:1px solid var(--border)}
+.btn-print-a:hover{background:var(--gray-200)}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--gray-500)}
+.loading-state{text-align:center;padding:2rem;color:var(--gray-500);font-size:.9rem}
+.spinner-inline{display:inline-block;width:16px;height:16px;border:2px solid var(--gray-200);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.table-footer{padding:.55rem 1rem;border-top:1px solid var(--gray-100);background:var(--gray-50);font-size:.76rem;color:var(--gray-500);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.toast{position:fixed;top:1.25rem;right:1.25rem;z-index:9999;padding:.7rem 1.1rem;border-radius:10px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-md);display:none;align-items:center;gap:8px;max-width:320px}
+.toast.show{display:flex;animation:fadeIn .3s}
+.toast-success{background:var(--success-light);color:#065f46;border:1.5px solid var(--success-border)}
+.toast-error{background:var(--danger-light);color:#991b1b;border:1.5px solid #fca5a5}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.stats-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">🔧 IT Repair System <span>FM-IT-03</span></div>
+    <div class="nav-menu">
+      <span class="nav-item active">📋 รายการซ่อม</span>
+      <a class="nav-item" href="repair-report.html">📊 รายงาน KPI</a>
+      <a class="nav-item cta" href="repair-form.html">➕ แจ้งซ่อมใหม่</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>📋 รายการใบแจ้งซ่อมทั้งหมด</h1>
+      <p>ติดตามสถานะ เปลี่ยนสถานะ และพิมพ์ใบแจ้งซ่อม</p>
+    </div>
+    <button class="btn btn-outline" onclick="loadData()">🔄 รีเฟรช</button>
+  </div>
+
+  <div class="config-bar">
+    <label>🔗 Script URL:</label>
+    <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/xxxxxx/exec">
+    <button class="btn btn-primary" onclick="saveUrlAndLoad()">เชื่อมต่อ</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card stat-total"><div class="stat-num" id="st-total">—</div><div class="stat-label">รายการทั้งหมด</div></div>
+    <div class="stat-card stat-inprog"><div class="stat-num" id="st-inprog">—</div><div class="stat-label">กำลังซ่อม</div></div>
+    <div class="stat-card stat-done"><div class="stat-num" id="st-done">—</div><div class="stat-label">ซ่อมเสร็จ</div></div>
+    <div class="stat-card stat-high"><div class="stat-num" id="st-high">—</div><div class="stat-label">เร่งด่วนสูง LV3</div></div>
+    <div class="stat-card stat-kpi">
+      <div class="stat-num" id="st-avgdays">—</div>
+      <div class="stat-label">เฉลี่ย วัน/เคส</div>
+      <div class="stat-sub" id="st-kpi-label">—</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input class="search-input" type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อ, เลขที่เอกสาร, แผนก, ยี่ห้อ..." oninput="renderTable()">
+    <select class="filter-select" id="filterStatus" onchange="renderTable()">
+      <option value="">สถานะทั้งหมด</option>
+      <option value="กำลังซ่อม">🔧 กำลังซ่อม</option>
+      <option value="ซ่อมเสร็จ">✅ ซ่อมเสร็จ</option>
+    </select>
+    <select class="filter-select" id="filterUrgency" onchange="renderTable()">
+      <option value="">ความเร่งด่วนทั้งหมด</option>
+      <option value="สูง LV3">🔴 สูง LV3</option>
+      <option value="กลาง LV2">🟡 กลาง LV2</option>
+      <option value="ต่ำ LV1">🟢 ต่ำ LV1</option>
+    </select>
+    <select class="filter-select" id="filterYear" onchange="renderTable()">
+      <option value="">ปีทั้งหมด</option>
+    </select>
+    <button class="btn btn-outline" onclick="exportCSV()">⬇️ Export CSV</button>
+  </div>
+
+  <div class="kpi-legend">
+    <span>เกณฑ์จำนวนวัน:</span>
+    <span><span class="kpi-dot" style="background:#059669"></span>LV3 ≤1 วัน / LV2 ≤3 วัน / LV1 ≤30 วัน = ผ่าน</span>
+    <span><span class="kpi-dot" style="background:#dc2626"></span>เกินเกณฑ์</span>
+    <span><span class="kpi-dot" style="background:#e5e7eb"></span>กำลังดำเนินการ</span>
+  </div>
+
+  <div class="table-wrap">
+    <div id="tableContainer">
+      <div class="loading-state"><span class="spinner-inline"></span>กำลังโหลดข้อมูล...</div>
+    </div>
+    <div class="table-footer" id="tableFooter" style="display:none">
+      <span id="rowCount"></span>
+      <span id="avgDaysFiltered"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var SCRIPT_URL_KEY='itRepairScriptUrl';
+var allRows=[];
+var KPI={'สูง LV3':1,'กลาง LV2':3,'ต่ำ LV1':30};
+
+document.getElementById('scriptUrl').value=localStorage.getItem(SCRIPT_URL_KEY)||'';
+
+function saveUrlAndLoad(){
+  localStorage.setItem(SCRIPT_URL_KEY,document.getElementById('scriptUrl').value.trim());
+  loadData();
+}
+
+async function loadData(){
+  var url=localStorage.getItem(SCRIPT_URL_KEY);
+  if(!url){document.getElementById('tableContainer').innerHTML='<div class="empty-state"><div style="font-size:2.5rem">🔗</div><p>กรุณาระบุ Script URL แล้วกด "เชื่อมต่อ"</p></div>';return;}
+  document.getElementById('tableContainer').innerHTML='<div class="loading-state"><span class="spinner-inline"></span>กำลังโหลดข้อมูล...</div>';
+  document.getElementById('tableFooter').style.display='none';
+  try{
+    var res=await fetch(url+'?action=getAll');
+    var data=await res.json();
+    allRows=(data.rows||[]).reverse();
+    populateYearFilter();
+    updateStats();
+    renderTable();
+  }catch(e){
+    document.getElementById('tableContainer').innerHTML='<div class="empty-state"><div style="font-size:2.5rem">⚠️</div><p>โหลดข้อมูลไม่ได้ ตรวจสอบ URL และสิทธิ์การเข้าถึง</p></div>';
+  }
+}
+
+function parseDate(s){
+  if(!s)return null; s=s.trim();
+  var m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if(m){var y=+m[3];if(y>2400)y-=543;if(y<100)y+=(y>50?1900:2000);return new Date(y,+m[2]-1,+m[1]);}
+  var d=new Date(s);return isNaN(d)?null:d;
+}
+
+function computeDays(s1,s2){
+  var d1=parseDate(s1),d2=parseDate(s2);
+  if(!d1||!d2)return null;
+  var diff=Math.round((d2-d1)/(864e5));
+  return diff<0?null:diff+1;
+}
+
+function daysBadge(days,urgency,status){
+  if(status!=='ซ่อมเสร็จ')return '<span class="days-badge days-pending">กำลังซ่อม</span>';
+  if(days===null)return '<span class="days-badge days-pending">—</span>';
+  var limit=KPI[urgency]||30;
+  var cls=days<=limit?'days-ok':days<=limit*2?'days-warn':'days-over';
+  return '<span class="days-badge '+cls+'">'+days+' วัน</span>';
+}
+
+function populateYearFilter(){
+  var years={};
+  allRows.forEach(function(r){var m=(r['เลขที่เอกสาร']||'').match(/ITMR-(\d{2})-/);if(m)years[m[1]]=1;});
+  var sel=document.getElementById('filterYear');
+  while(sel.options.length>1)sel.remove(1);
+  Object.keys(years).sort().reverse().forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent='พ.ศ. 25'+y;sel.appendChild(o);});
+}
+
+function updateStats(){
+  var total=allRows.length;
+  var inprog=allRows.filter(function(r){return r['สถานะ']==='กำลังซ่อม'}).length;
+  var done=allRows.filter(function(r){return r['สถานะ']==='ซ่อมเสร็จ'}).length;
+  var high=allRows.filter(function(r){return r['ระดับความเร่งด่วน']==='สูง LV3'}).length;
+  var daysArr=allRows.filter(function(r){return r['สถานะ']==='ซ่อมเสร็จ'&&r['วันที่แล้วเสร็จ'];}).map(function(r){return computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);}).filter(function(d){return d!==null;});
+  var avg=daysArr.length?(daysArr.reduce(function(a,b){return a+b},0)/daysArr.length).toFixed(1):'—';
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-inprog').textContent=inprog;
+  document.getElementById('st-done').textContent=done;
+  document.getElementById('st-high').textContent=high;
+  document.getElementById('st-avgdays').textContent=avg;
+  document.getElementById('st-kpi-label').textContent=daysArr.length?'จาก '+daysArr.length+' เคสที่เสร็จ':'ยังไม่มีข้อมูล';
+}
+
+function getFilteredRows(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  var fS=document.getElementById('filterStatus').value;
+  var fU=document.getElementById('filterUrgency').value;
+  var fY=document.getElementById('filterYear').value;
+  return allRows.filter(function(r){
+    var mQ=!q||[r['เลขที่เอกสาร'],r['ชื่อผู้แจ้งซ่อม'],r['ฝ่าย/แผนก'],r['อุปกรณ์ที่แจ้งซ่อม'],r['ยี่ห้อ/รุ่น'],r['ชื่อช่างผู้ซ่อม']].some(function(v){return v&&v.toLowerCase().includes(q);});
+    return mQ&&(!fS||r['สถานะ']===fS)&&(!fU||r['ระดับความเร่งด่วน']===fU)&&(!fY||(r['เลขที่เอกสาร']||'').includes('ITMR-'+fY+'-'));
+  });
+}
+
+function renderTable(){
+  var rows=getFilteredRows();
+  if(!rows.length){document.getElementById('tableContainer').innerHTML='<div class="empty-state"><div style="font-size:2.5rem">📭</div><p>ไม่พบรายการที่ตรงกับเงื่อนไข</p></div>';document.getElementById('tableFooter').style.display='none';return;}
+  var html='<table><thead><tr><th>เลขที่เอกสาร</th><th>ผู้แจ้งซ่อม</th><th>แผนก</th><th>วันที่แจ้ง</th><th>อุปกรณ์</th><th>ยี่ห้อ/รุ่น</th><th>ความเร่งด่วน</th><th>สถานะ</th><th>วันที่เสร็จ</th><th title="วันที่แจ้ง → วันที่เสร็จ นับรวมวันแรก">จำนวนวัน ①</th><th>จัดการ</th></tr></thead><tbody>';
+  var cDays=[];
+  rows.forEach(function(r){
+    var docNum=r['เลขที่เอกสาร'];
+    var status=r['สถานะ'];
+    var urgency=r['ระดับความเร่งด่วน']||'';
+    var finDate=r['วันที่แล้วเสร็จ']||'';
+    var days=computeDays(r['วันที่แจ้งซ่อม'],finDate);
+    if(status==='ซ่อมเสร็จ'&&days!==null)cDays.push(days);
+    var sBadge=status==='ซ่อมเสร็จ'?'<span class="badge badge-done">✅ ซ่อมเสร็จ</span>':'<span class="badge badge-inprog">🔧 กำลังซ่อม</span>';
+    var uCls=urgency.includes('LV3')?'badge-lv3':urgency.includes('LV2')?'badge-lv2':'badge-lv1';
+    var uLabel=urgency.includes('LV3')?'🔴 สูง':urgency.includes('LV2')?'🟡 กลาง':'🟢 ต่ำ';
+    var acts='<div class="action-cell">';
+    if(status==='กำลังซ่อม'){acts+='<button class="btn-action btn-done-a" onclick="markDone(\''+e(docNum)+'\')">✅ ซ่อมเสร็จ</button>';acts+='<button class="btn-action btn-tech-a" onclick="goToTech(\''+e(docNum)+'\')">🔧 ส่วนที่ 2</button>';}
+    acts+='<button class="btn-action btn-print-a" onclick="printForm(\''+e(docNum)+'\')">🖨️ พิมพ์</button></div>';
+    html+='<tr><td><span class="doc-num">'+e(docNum)+'</span></td><td><div class="cell-sm">'+e(r['ชื่อผู้แจ้งซ่อม'])+'</div></td><td><div class="cell-sm">'+e(r['ฝ่าย/แผนก'])+'</div></td><td style="font-size:.76rem;white-space:nowrap">'+e(r['วันที่แจ้งซ่อม'])+'</td><td><div class="cell-sm">'+e(r['อุปกรณ์ที่แจ้งซ่อม'])+'</div></td><td><div class="cell-sm">'+e(r['ยี่ห้อ/รุ่น'])+'</div></td><td><span class="badge '+uCls+'">'+uLabel+'</span></td><td>'+sBadge+'</td><td style="font-size:.76rem;white-space:nowrap;color:var(--gray-500)">'+e(finDate||'—')+'</td><td style="text-align:center">'+daysBadge(days,urgency,status)+'</td><td>'+acts+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('tableContainer').innerHTML=html;
+  var avgD=cDays.length?(cDays.reduce(function(a,b){return a+b},0)/cDays.length).toFixed(1):null;
+  document.getElementById('tableFooter').style.display='flex';
+  document.getElementById('rowCount').textContent='แสดง '+rows.length+' รายการ';
+  document.getElementById('avgDaysFiltered').textContent=avgD?'เฉลี่ยเวลาซ่อม: '+avgD+' วัน/เคส ('+cDays.length+' เคสที่เสร็จ)':'ยังไม่มีเคสที่เสร็จ';
+}
+
+async function markDone(docNum){
+  var url=localStorage.getItem(SCRIPT_URL_KEY);if(!url)return;
+  try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'updateStatus',docNum:docNum,status:'ซ่อมเสร็จ'})});showToast('success','✅ เปลี่ยนสถานะ '+docNum+' เป็น "ซ่อมเสร็จ"');setTimeout(loadData,1500);}catch(e){showToast('error','เกิดข้อผิดพลาด: '+e.message);}
+}
+function goToTech(d){window.location.href='repair-technician.html?doc='+encodeURIComponent(d);}
+function printForm(d){window.location.href='repair-print.html?doc='+encodeURIComponent(d);}
+
+function exportCSV(){
+  var rows=getFilteredRows();
+  if(!rows.length){showToast('error','ไม่มีข้อมูลที่จะ Export');return;}
+  var heads=['เลขที่เอกสาร','ชื่อผู้แจ้งซ่อม','ฝ่าย/แผนก','วันที่แจ้งซ่อม','อุปกรณ์ที่แจ้งซ่อม','ยี่ห้อ/รุ่น','เลขทรัพย์สิน/SN','ระดับความเร่งด่วน','สถานะ','วันที่แล้วเสร็จ','จำนวนวัน','ชื่อช่างผู้ซ่อม','ผลการตรวจเช็ค/ซ่อม'];
+  var csv='\uFEFF'+heads.join(',')+'\n';
+  rows.forEach(function(r){var days=computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);csv+=heads.map(function(h){if(h==='จำนวนวัน')return days!=null?days:'';return '"'+(r[h]||'').replace(/"/g,'""')+'"';}).join(',')+'\n';});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='repair_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  showToast('success','⬇️ Export CSV สำเร็จ');
+}
+
+function showToast(type,msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show toast-'+type;setTimeout(function(){t.className='toast';},3500);}
+function e(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+loadData();
+</script>
+</body>
+</html>

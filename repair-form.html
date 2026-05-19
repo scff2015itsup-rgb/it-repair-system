@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM-IT-03 ใบแจ้งซ่อมอุปกรณ์ — ส่วนที่ 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a56db;--primary-dark:#1340a8;--primary-light:#e8f0fe;
+  --success:#059669;--success-light:#d1fae5;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --warn-bg:#fffbeb;--warn-border:#fcd34d;--warn-text:#b45309;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;
+  --border:#e5e7eb;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+}
+body{font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#f0f4ff,#fafbff 50%,#f5f0ff);min-height:100vh;padding:2rem 1rem;color:var(--gray-900);line-height:1.6}
+.page-wrapper{max-width:760px;margin:0 auto}
+.header{text-align:center;margin-bottom:2rem}
+.header-badge{display:inline-block;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:600;padding:4px 14px;border-radius:20px;letter-spacing:.5px;margin-bottom:.75rem}
+.header h1{font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:.5rem}
+.header p{color:var(--gray-500);font-size:.95rem}
+.config-section{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.config-section h3{font-size:.9rem;font-weight:700;color:var(--gray-700);margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.config-section h3::before{content:'';display:block;width:3px;height:14px;background:var(--primary);border-radius:2px}
+.config-section input{font-family:'Sarabun',sans-serif;font-size:.85rem;padding:.5rem .85rem;border:1.5px solid var(--gray-200);border-radius:8px;width:100%;background:var(--gray-50);color:var(--gray-900);outline:none;transition:all .2s;font-family:monospace}
+.config-section input:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.config-section label{display:block;font-size:.8rem;color:var(--gray-500);margin-bottom:6px}
+.nav-link{display:inline-flex;align-items:center;gap:6px;background:var(--gray-100);color:var(--gray-700);font-size:.82rem;font-weight:600;padding:5px 14px;border-radius:20px;text-decoration:none;border:1px solid var(--border);transition:all .2s;cursor:pointer}
+.nav-link:hover{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.nav-row{display:flex;justify-content:flex-end;margin-bottom:1rem;gap:.5rem}
+.doc-bar{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1.25rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.doc-bar span{font-size:.85rem;color:var(--gray-500)}
+.doc-bar strong{font-size:1rem;color:var(--primary);font-family:monospace;font-weight:700;letter-spacing:.5px}
+.doc-bar .doc-status{font-size:.75rem;color:var(--gray-500)}
+.form-card{background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-md);overflow:hidden;margin-bottom:1.5rem}
+.card-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:1rem 1.5rem;display:flex;align-items:center;gap:10px}
+.card-header-icon{width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.card-header-icon svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-header h2{color:white;font-size:1rem;font-weight:600}
+.card-header p{color:rgba(255,255,255,.75);font-size:.8rem}
+.card-body{padding:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.85rem;font-weight:600;color:var(--gray-700);display:flex;align-items:center;gap:4px}
+.req{color:var(--danger);font-size:.9rem}
+.form-group input,.form-group select,.form-group textarea{font-family:'Sarabun',sans-serif;font-size:.95rem;padding:.6rem .85rem;border:1.5px solid var(--gray-200);border-radius:8px;background:var(--gray-50);color:var(--gray-900);transition:border-color .2s,box-shadow .2s,background .2s;outline:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.form-group textarea{resize:vertical;min-height:80px}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--primary);margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:2px solid var(--primary-light)}
+.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.75rem}
+.equipment-option{position:relative}
+.equipment-option input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+.equipment-option label{display:flex;align-items:center;gap:8px;padding:.55rem .85rem;border:1.5px solid var(--gray-200);border-radius:8px;background:var(--gray-50);cursor:pointer;font-size:.88rem;color:var(--gray-700);transition:all .18s;user-select:none;height:100%}
+.equipment-option label:hover{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.equipment-option input:checked+label{border-color:var(--primary);background:var(--primary-light);color:var(--primary);font-weight:600}
+.check-icon{width:16px;height:16px;border:2px solid var(--gray-300);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.equipment-option input:checked+label .check-icon{background:var(--primary);border-color:var(--primary)}
+.equipment-option input:checked+label .check-icon::after{content:'';display:block;width:5px;height:8px;border:2px solid white;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+.urgency-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
+.urgency-option{position:relative}
+.urgency-option input[type=radio]{position:absolute;opacity:0}
+.urgency-option label{display:flex;flex-direction:column;padding:.9rem 1rem;border:1.5px solid var(--gray-200);border-radius:10px;background:var(--gray-50);cursor:pointer;transition:all .2s;text-align:center;gap:4px}
+.urgency-badge{font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px;width:fit-content;margin:0 auto 4px}
+.urgency-title{font-weight:700;font-size:.9rem}
+.urgency-desc{font-size:.75rem;color:var(--gray-500);line-height:1.4}
+.urgency-time{font-size:.72rem;font-weight:600;margin-top:2px}
+.urgency-option.high label{border-color:#fca5a5}
+.urgency-option.high .urgency-badge{background:#fee2e2;color:#dc2626}
+.urgency-option.high .urgency-title{color:#dc2626}
+.urgency-option.high .urgency-time{color:#dc2626}
+.urgency-option.high input:checked+label{background:#fef2f2;border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.1)}
+.urgency-option.medium label{border-color:#fcd34d}
+.urgency-option.medium .urgency-badge{background:#fffbeb;color:#d97706}
+.urgency-option.medium .urgency-title{color:#d97706}
+.urgency-option.medium .urgency-time{color:#d97706}
+.urgency-option.medium input:checked+label{background:#fffbeb;border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.1)}
+.urgency-option.low label{border-color:#86efac}
+.urgency-option.low .urgency-badge{background:#f0fdf4;color:#16a34a}
+.urgency-option.low .urgency-title{color:#16a34a}
+.urgency-option.low .urgency-time{color:#16a34a}
+.urgency-option.low input:checked+label{background:#f0fdf4;border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.1)}
+.divider{height:1px;background:var(--gray-100);margin:1.25rem 0}
+.btn-submit{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border:none;border-radius:10px;font-family:'Sarabun',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(26,86,219,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(26,86,219,.35)}
+.btn-submit:active{transform:translateY(0)}
+.btn-submit:disabled{background:var(--gray-300);color:var(--gray-500);cursor:not-allowed;box-shadow:none;transform:none}
+.btn-submit svg{width:20px;height:20px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alert{border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;display:none;align-items:flex-start;gap:10px;font-size:.9rem}
+.alert.show{display:flex}
+.alert-success{background:var(--success-light);border:1.5px solid #6ee7b7;color:#065f46}
+.alert-error{background:var(--danger-light);border:1.5px solid #fca5a5;color:#991b1b}
+.alert-icon{font-size:1.1rem;flex-shrink:0}
+.footer-note{text-align:center;color:var(--gray-500);font-size:.8rem;margin-top:1.5rem;padding-bottom:1rem}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn-submit.loading .spinner{display:block}
+.btn-submit.loading .btn-text,.btn-submit.loading .btn-icon{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.equipment-grid{grid-template-columns:1fr 1fr}.urgency-grid{grid-template-columns:1fr}.header h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="header">
+    <div class="header-badge">FM-IT-03 Rev.00</div>
+    <h1>ใบแจ้งซ่อมอุปกรณ์ IT</h1>
+    <p>ส่วนที่ 1 — สำหรับผู้แจ้งซ่อม</p>
+  </div>
+
+  <div class="nav-row">
+    <span class="nav-link" onclick="goToDashboard()">📋 ดูรายการซ่อมทั้งหมด</span>
+  </div>
+
+  <div class="config-section">
+    <h3>ตั้งค่าการเชื่อมต่อ Google Sheets</h3>
+    <label>Web App URL จาก Google Apps Script</label>
+    <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/xxxxxx/exec">
+  </div>
+
+  <div class="doc-bar">
+    <span>เลขที่เอกสาร</span>
+    <strong id="docNumDisplay">กำลังโหลด...</strong>
+    <span class="doc-status" id="docStatus">ดึงจาก Google Sheets</span>
+  </div>
+
+  <form id="repairForm" novalidate>
+
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-header-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div><h2>ข้อมูลผู้แจ้งซ่อม</h2><p>กรอกชื่อและแผนกของผู้แจ้งซ่อม</p></div>
+      </div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>ชื่อ-นามสกุล <span class="req">*</span></label>
+            <input type="text" id="reporterName" placeholder="เช่น สมชาย ใจดี" required>
+          </div>
+          <div class="form-group">
+            <label>ฝ่าย/แผนก <span class="req">*</span></label>
+            <input type="text" id="department" placeholder="เช่น ฝ่ายบัญชี" required>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>วันที่แจ้งซ่อม <span class="req">*</span></label>
+            <input type="date" id="reportDate" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-header-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+        <div><h2>อุปกรณ์ที่แจ้งซ่อม</h2><p>เลือกประเภทอุปกรณ์และระบุรายละเอียด</p></div>
+      </div>
+      <div class="card-body">
+        <div class="section-label">ประเภทอุปกรณ์ <span class="req">*</span></div>
+        <div class="equipment-grid">
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-computer" name="equipment" value="คอมพิวเตอร์">
+            <label for="eq-computer"><span class="check-icon"></span>🖥️ คอมพิวเตอร์</label>
+          </div>
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-notebook" name="equipment" value="โน้ตบุ๊ค">
+            <label for="eq-notebook"><span class="check-icon"></span>💻 โน้ตบุ๊ค</label>
+          </div>
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-phone" name="equipment" value="โทรศัพท์">
+            <label for="eq-phone"><span class="check-icon"></span>📱 โทรศัพท์</label>
+          </div>
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-printer" name="equipment" value="เครื่องพิมพ์เอกสาร">
+            <label for="eq-printer"><span class="check-icon"></span>🖨️ เครื่องพิมพ์</label>
+          </div>
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-ups" name="equipment" value="UPS เครื่องสำรองไฟ">
+            <label for="eq-ups"><span class="check-icon"></span>🔋 UPS สำรองไฟ</label>
+          </div>
+          <div class="equipment-option">
+            <input type="checkbox" id="eq-other" name="equipment" value="อื่นๆ">
+            <label for="eq-other"><span class="check-icon"></span>📦 อื่น ๆ</label>
+          </div>
+        </div>
+        <div class="form-row full" id="otherEqWrap" style="display:none">
+          <div class="form-group">
+            <label>ระบุอุปกรณ์อื่น ๆ</label>
+            <input type="text" id="otherEquipment" placeholder="ระบุอุปกรณ์">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ยี่ห้อ / รุ่น <span class="req">*</span></label>
+            <input type="text" id="brand" placeholder="เช่น Dell Vostro 3520" required>
+          </div>
+          <div class="form-group">
+            <label>เลขทรัพย์สิน / SN</label>
+            <input type="text" id="assetNumber" placeholder="เช่น IT-2024-001">
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>อาการ / ปัญหาที่พบ <span class="req">*</span></label>
+            <textarea id="symptom" placeholder="อธิบายอาการที่พบ เช่น เครื่องไม่ติด หน้าจอดับ..." required></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-header-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><h2>ระดับความเร่งด่วน</h2><p>เลือกระดับตามผลกระทบต่อการทำงาน</p></div>
+      </div>
+      <div class="card-body">
+        <div class="urgency-grid">
+          <div class="urgency-option high">
+            <input type="radio" id="urg-high" name="urgency" value="สูง LV3">
+            <label for="urg-high">
+              <span class="urgency-badge">LV3</span>
+              <span class="urgency-title">🔴 สูง</span>
+              <span class="urgency-desc">ใช้งานไม่ได้เลย</span>
+              <span class="urgency-time">ทันที / ภายใน 1 วัน</span>
+            </label>
+          </div>
+          <div class="urgency-option medium">
+            <input type="radio" id="urg-medium" name="urgency" value="กลาง LV2">
+            <label for="urg-medium">
+              <span class="urgency-badge">LV2</span>
+              <span class="urgency-title">🟡 กลาง</span>
+              <span class="urgency-desc">ใช้งานได้บางส่วน</span>
+              <span class="urgency-time">ภายใน 3 วัน</span>
+            </label>
+          </div>
+          <div class="urgency-option low">
+            <input type="radio" id="urg-low" name="urgency" value="ต่ำ LV1">
+            <label for="urg-low">
+              <span class="urgency-badge">LV1</span>
+              <span class="urgency-title">🟢 ต่ำ</span>
+              <span class="urgency-desc">ไม่กระทบงานหลัก</span>
+              <span class="urgency-time">ภายใน 1 เดือน</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">
+      <div class="spinner"></div>
+      <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span class="btn-text">ส่งแบบฟอร์มแจ้งซ่อม</span>
+    </button>
+
+    <div class="alert alert-success show" id="alertSuccess" style="display:none">
+      <div class="alert-icon">✅</div>
+      <div><strong>ส่งข้อมูลสำเร็จ!</strong><br><span id="successMsg"></span></div>
+    </div>
+    <div class="alert alert-error" id="alertError" style="display:none">
+      <div class="alert-icon">❌</div>
+      <div><strong>เกิดข้อผิดพลาด</strong><br><span id="errorMsg"></span></div>
+    </div>
+  </form>
+
+  <div class="footer-note">FM-IT-03 Rev.00 | ส่วนที่ 1 — สำหรับผู้แจ้งซ่อม</div>
+</div>
+
+<script>
+  var SCRIPT_URL_KEY = 'itRepairScriptUrl';
+  var nextDocNum = '';
+
+  var savedUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
+  var urlInput = document.getElementById('scriptUrl');
+  urlInput.value = savedUrl;
+  urlInput.addEventListener('change', function() {
+    localStorage.setItem(SCRIPT_URL_KEY, this.value.trim());
+    loadNextDocNum();
+  });
+
+  document.getElementById('reportDate').value = new Date().toISOString().split('T')[0];
+
+  async function loadNextDocNum() {
+    var url = localStorage.getItem(SCRIPT_URL_KEY);
+    var display = document.getElementById('docNumDisplay');
+    var status = document.getElementById('docStatus');
+
+    if (!url) {
+      display.textContent = 'กรุณาระบุ URL ก่อน';
+      return;
+    }
+    display.textContent = 'กำลังโหลด...';
+    status.textContent = '';
+
+    try {
+      var res = await fetch(url + '?action=getNextDocNum');
+      var data = await res.json();
+      if (data.docNum) {
+        nextDocNum = data.docNum;
+        display.textContent = nextDocNum;
+        status.textContent = '✓ พร้อมส่ง';
+      } else {
+        display.textContent = 'โหลดไม่ได้';
+        status.textContent = data.error || '';
+      }
+    } catch(e) {
+      display.textContent = 'โหลดไม่ได้';
+      status.textContent = 'ตรวจสอบ URL';
+    }
+  }
+
+  loadNextDocNum();
+
+  document.getElementById('eq-other').addEventListener('change', function() {
+    document.getElementById('otherEqWrap').style.display = this.checked ? 'grid' : 'none';
+  });
+
+  document.getElementById('repairForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var url = localStorage.getItem(SCRIPT_URL_KEY);
+    if (!url) { showAlert('error','กรุณาระบุ Google Apps Script URL ก่อน'); return; }
+
+    var name = document.getElementById('reporterName').value.trim();
+    var dept = document.getElementById('department').value.trim();
+    var brand = document.getElementById('brand').value.trim();
+    var symptom = document.getElementById('symptom').value.trim();
+    var urgency = document.querySelector('input[name="urgency"]:checked');
+    var equipments = [...document.querySelectorAll('input[name="equipment"]:checked')].map(c=>c.value);
+
+    if (!name||!dept||!brand||!symptom||!urgency||equipments.length===0) {
+      showAlert('error','กรุณากรอกข้อมูลที่จำเป็นให้ครบ (ชื่อ, แผนก, ยี่ห้อ/รุ่น, อาการ, อุปกรณ์ และระดับความเร่งด่วน)');
+      return;
+    }
+
+    var eqList = equipments.join(', ');
+    if (document.getElementById('eq-other').checked) {
+      var other = document.getElementById('otherEquipment').value.trim();
+      if (other) eqList = eqList.replace('อื่นๆ','อื่นๆ: '+other);
+    }
+
+    var payload = {
+      action: 'addRepair',
+      'ชื่อผู้แจ้งซ่อม': name,
+      'ฝ่ายแผนก': dept,
+      'วันที่แจ้งซ่อม': document.getElementById('reportDate').value,
+      'อุปกรณ์ที่แจ้งซ่อม': eqList,
+      'ยี่ห้อรุ่น': brand,
+      'เลขทรัพย์สินSN': document.getElementById('assetNumber').value.trim(),
+      'อาการปัญหา': symptom,
+      'ระดับความเร่งด่วน': urgency.value
+    };
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.classList.add('loading');
+    hideAlerts();
+
+    try {
+      var res = await fetch(url, {
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+
+      showAlert('success', 'บันทึกสำเร็จ! กำลังโหลดเลขที่เอกสารถัดไป...');
+      document.getElementById('repairForm').reset();
+      document.getElementById('reportDate').value = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('input[name="equipment"]').forEach(c=>c.checked=false);
+      document.getElementById('otherEqWrap').style.display='none';
+      setTimeout(loadNextDocNum, 2000);
+
+    } catch(err) {
+      showAlert('error','ไม่สามารถส่งข้อมูลได้: '+err.message);
+    } finally {
+      btn.disabled=false; btn.classList.remove('loading');
+    }
+  });
+
+  function showAlert(type,msg) {
+    hideAlerts();
+    if (type==='success') {
+      document.getElementById('successMsg').textContent=msg;
+      document.getElementById('alertSuccess').style.display='flex';
+    } else {
+      document.getElementById('errorMsg').textContent=msg;
+      document.getElementById('alertError').style.display='flex';
+    }
+  }
+  function hideAlerts() {
+    document.getElementById('alertSuccess').style.display='none';
+    document.getElementById('alertError').style.display='none';
+  }
+  function goToDashboard() {
+    window.location.href='repair-dashboard.html';
+  }
+</script>
+</body>
+</html>

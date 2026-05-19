@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM-IT-03 — รายงาน KPI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a56db;--primary-dark:#1340a8;--primary-light:#e8f0fe;
+  --success:#059669;--success-light:#d1fae5;--success-border:#6ee7b7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --orange:#d97706;--orange-light:#fffbeb;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --teal:#0891b2;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;
+  --border:#e5e7eb;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+}
+body{font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#f0f4ff,#fafbff 50%,#f5f0ff);min-height:100vh;color:var(--gray-900);line-height:1.6}
+
+/* ── NAV ── */
+.nav{background:white;border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1200px;margin:0 auto;padding:.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-brand{font-size:1rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:8px}
+.nav-brand span{font-size:.78rem;color:var(--gray-500);font-weight:400}
+.nav-menu{display:flex;gap:4px;flex-wrap:wrap}
+.nav-item{display:inline-flex;align-items:center;gap:5px;padding:.4rem .85rem;border-radius:8px;font-size:.84rem;font-weight:600;color:var(--gray-600);text-decoration:none;cursor:pointer;border:none;background:transparent;font-family:'Sarabun',sans-serif;transition:all .2s}
+.nav-item:hover{background:var(--gray-100);color:var(--gray-900)}
+.nav-item.active{background:var(--primary-light);color:var(--primary)}
+.nav-item.cta{background:var(--primary);color:white}
+.nav-item.cta:hover{background:var(--primary-dark)}
+
+/* ── PAGE ── */
+.page{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem}
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem}
+.page-hdr h1{font-size:1.3rem;font-weight:700}
+.page-hdr p{color:var(--gray-500);font-size:.82rem;margin-top:2px}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.42rem .9rem;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;white-space:nowrap}
+.btn-outline{background:white;color:var(--gray-700);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--gray-50)}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+
+/* ── FILTER PANEL ── */
+.filter-panel{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.filter-panel label{font-size:.8rem;font-weight:600;color:var(--gray-500);white-space:nowrap}
+.filter-panel input[type=url]{font-family:monospace;font-size:.79rem;padding:.38rem .7rem;border:1.5px solid var(--gray-200);border-radius:7px;min-width:220px;flex:1;background:var(--gray-50);outline:none;transition:all .2s}
+.filter-panel input[type=url]:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.filter-select{font-family:'Sarabun',sans-serif;font-size:.82rem;padding:.38rem .7rem;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--gray-700);outline:none;cursor:pointer;transition:border-color .2s}
+.filter-select:focus{border-color:var(--primary)}
+.sep{width:1px;height:22px;background:var(--gray-200);flex-shrink:0}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.85rem;margin-bottom:1.25rem}
+.kpi-card{background:white;border-radius:12px;padding:1rem 1.1rem 1rem 1.3rem;box-shadow:var(--shadow-md);border:1px solid var(--border);position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:12px 0 0 12px}
+.kc-blue::before{background:var(--primary)}
+.kc-green::before{background:var(--success)}
+.kc-red::before{background:var(--danger)}
+.kc-orange::before{background:var(--orange)}
+.kc-purple::before{background:var(--purple)}
+.kpi-icon{font-size:1.3rem;margin-bottom:.3rem}
+.kpi-num{font-size:1.75rem;font-weight:700;line-height:1.1}
+.kc-blue .kpi-num{color:var(--primary)}
+.kc-green .kpi-num{color:var(--success)}
+.kc-red .kpi-num{color:var(--danger)}
+.kc-orange .kpi-num{color:var(--orange)}
+.kc-purple .kpi-num{color:var(--purple)}
+.kpi-label{font-size:.76rem;color:var(--gray-500);font-weight:600;margin-top:3px}
+.kpi-sub{font-size:.69rem;color:var(--gray-400);margin-top:2px}
+
+/* ── CHARTS GRID ── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.chart-card{background:white;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow-md);padding:1.25rem;overflow:hidden}
+.chart-card.full{grid-column:1/-1}
+.chart-title{font-size:.9rem;font-weight:700;color:var(--gray-900);margin-bottom:2px}
+.chart-sub{font-size:.74rem;color:var(--gray-400);margin-bottom:1rem}
+
+/* Horizontal bar chart */
+.hbar-list{display:flex;flex-direction:column;gap:.55rem}
+.hbar-row{display:flex;align-items:center;gap:.6rem;font-size:.79rem}
+.hbar-lbl{min-width:100px;max-width:100px;color:var(--gray-700);font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76rem}
+.hbar-track{flex:1;height:22px;background:var(--gray-100);border-radius:5px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:7px;font-size:.7rem;font-weight:700;color:white;min-width:4px;transition:width .5s ease}
+.hbar-val{font-size:.76rem;font-weight:700;min-width:30px;text-align:right;color:var(--gray-700)}
+.hbar-extra{font-size:.69rem;color:var(--gray-400);min-width:55px;text-align:right}
+
+/* Donut chart */
+.donut-wrap{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.donut-legend{display:flex;flex-direction:column;gap:.5rem}
+.legend-row{display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.legend-lbl{color:var(--gray-700);font-weight:500}
+.legend-val{color:var(--gray-400);font-size:.73rem;margin-left:auto;padding-left:.5rem}
+
+/* Monthly chart */
+.month-chart{display:flex;align-items:flex-end;gap:5px;height:110px;margin-bottom:.5rem}
+.month-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:2px;min-width:0}
+.month-bars{flex:1;display:flex;flex-direction:column;justify-content:flex-end;width:100%;gap:0}
+.month-seg{width:100%;transition:height .5s;min-height:0}
+.month-lbl{font-size:.62rem;color:var(--gray-400);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;text-align:center}
+.month-cnt{font-size:.68rem;font-weight:700;color:var(--gray-600)}
+.chart-legend{display:flex;gap:1rem;font-size:.73rem;color:var(--gray-400);margin-top:.5rem}
+.chart-legend span{display:flex;align-items:center;gap:4px}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+/* KPI pass rate bar */
+.passrate-wrap{margin-top:.5rem}
+.passrate-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;font-size:.8rem}
+.passrate-lbl{min-width:70px;color:var(--gray-700);font-weight:600;font-size:.76rem}
+.passrate-track{flex:1;height:18px;background:var(--gray-100);border-radius:20px;overflow:hidden;position:relative}
+.passrate-fill{height:100%;border-radius:20px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.68rem;font-weight:700;color:white;transition:width .6s ease}
+.passrate-pct{font-size:.76rem;font-weight:700;min-width:38px;text-align:right}
+
+/* ── TABLES ── */
+.tbl-wrap{background:white;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow-md);overflow:auto;margin-bottom:1.25rem}
+.tbl-hdr{padding:.85rem 1.25rem;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.tbl-hdr h3{font-size:.9rem;font-weight:700;color:var(--gray-900)}
+.tbl-hdr-sub{font-size:.76rem;color:var(--gray-400)}
+table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:680px}
+thead tr{background:var(--gray-50)}
+thead th{color:var(--gray-700);font-weight:700;padding:.58rem .85rem;text-align:left;white-space:nowrap;border-bottom:2px solid var(--gray-200);font-size:.75rem}
+tbody tr{border-bottom:1px solid var(--gray-100);transition:background .15s}
+tbody tr:hover{background:#f8faff}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:.5rem .85rem;vertical-align:middle}
+.doc-num{font-family:monospace;font-weight:700;color:var(--primary);font-size:.85rem;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.b-pass{background:var(--success-light);color:#065f46;border:1px solid var(--success-border)}
+.b-fail{background:var(--danger-light);color:#991b1b;border:1px solid #fca5a5}
+.b-pend{background:var(--gray-100);color:var(--gray-500);border:1px solid var(--gray-200)}
+.b-lv3{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5}
+.b-lv2{background:#fffbeb;color:#d97706;border:1px solid #fcd34d}
+.b-lv1{background:#f0fdf4;color:#16a34a;border:1px solid #86efac}
+.b-done{background:var(--success-light);color:#065f46;border:1px solid var(--success-border)}
+.b-inprog{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.days-ok{color:var(--success);font-weight:700}
+.days-warn{color:var(--orange);font-weight:700}
+.days-over{color:var(--danger);font-weight:700}
+.cell-sm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* States */
+.empty-state{text-align:center;padding:2.5rem;color:var(--gray-400)}
+.empty-icon{font-size:2rem;margin-bottom:.5rem}
+.loading-state{text-align:center;padding:1.5rem;color:var(--gray-400);font-size:.88rem}
+.spinner-inline{display:inline-block;width:15px;height:15px;border:2px solid var(--gray-200);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media print{
+  .nav,.filter-panel,.btn-row{display:none!important}
+  body{background:white}
+  .page{padding:.25rem}
+  .kpi-grid{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .charts-grid{grid-template-columns:1fr}
+  .chart-card.full{grid-column:1}
+}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">🔧 IT Repair System <span>FM-IT-03</span></div>
+    <div class="nav-menu">
+      <a class="nav-item" href="repair-dashboard.html">📋 รายการซ่อม</a>
+      <span class="nav-item active">📊 รายงาน KPI</span>
+      <a class="nav-item cta" href="repair-form.html">➕ แจ้งซ่อมใหม่</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- Page Header -->
+  <div class="page-hdr">
+    <div>
+      <h1>📊 รายงาน KPI การซ่อมอุปกรณ์ IT</h1>
+      <p>วิเคราะห์ประสิทธิภาพ ระยะเวลา และสถิติการซ่อม — เกณฑ์: LV3 ≤1 วัน / LV2 ≤3 วัน / LV1 ≤30 วัน</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="loadData()">🔄 รีเฟรช</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ พิมพ์</button>
+      <button class="btn btn-outline" onclick="exportCSV()">⬇️ Export CSV</button>
+    </div>
+  </div>
+
+  <!-- Filter Panel -->
+  <div class="filter-panel">
+    <label>🔗 Script URL:</label>
+    <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/xxxxxx/exec">
+    <button class="btn btn-primary" onclick="saveAndLoad()">เชื่อมต่อ</button>
+    <div class="sep"></div>
+    <label>ปี พ.ศ.:</label>
+    <select class="filter-select" id="fYear" onchange="applyFilters()">
+      <option value="">ทั้งหมด</option>
+    </select>
+    <label>เดือน:</label>
+    <select class="filter-select" id="fMonth" onchange="applyFilters()">
+      <option value="">ทั้งหมด</option>
+      <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option>
+      <option value="03">มีนาคม</option><option value="04">เมษายน</option>
+      <option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
+      <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option>
+      <option value="09">กันยายน</option><option value="10">ตุลาคม</option>
+      <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+    </select>
+    <label>ความเร่งด่วน:</label>
+    <select class="filter-select" id="fUrgency" onchange="applyFilters()">
+      <option value="">ทั้งหมด</option>
+      <option value="สูง LV3">🔴 สูง LV3</option>
+      <option value="กลาง LV2">🟡 กลาง LV2</option>
+      <option value="ต่ำ LV1">🟢 ต่ำ LV1</option>
+    </select>
+    <label>แผนก:</label>
+    <select class="filter-select" id="fDept" onchange="applyFilters()">
+      <option value="">ทั้งหมด</option>
+    </select>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card kc-blue">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-num" id="k-total">—</div>
+      <div class="kpi-label">รายการทั้งหมด</div>
+      <div class="kpi-sub" id="k-total-sub"></div>
+    </div>
+    <div class="kpi-card kc-green">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-num" id="k-pass">—</div>
+      <div class="kpi-label">ผ่านเกณฑ์ KPI</div>
+      <div class="kpi-sub" id="k-pass-sub"></div>
+    </div>
+    <div class="kpi-card kc-red">
+      <div class="kpi-icon">❌</div>
+      <div class="kpi-num" id="k-fail">—</div>
+      <div class="kpi-label">เกินเกณฑ์ KPI</div>
+      <div class="kpi-sub" id="k-fail-sub"></div>
+    </div>
+    <div class="kpi-card kc-orange">
+      <div class="kpi-icon">🔧</div>
+      <div class="kpi-num" id="k-inprog">—</div>
+      <div class="kpi-label">กำลังดำเนินการ</div>
+      <div class="kpi-sub" id="k-inprog-sub"></div>
+    </div>
+    <div class="kpi-card kc-purple">
+      <div class="kpi-icon">⏱️</div>
+      <div class="kpi-num" id="k-avg">—</div>
+      <div class="kpi-label">เฉลี่ยวัน/เคส</div>
+      <div class="kpi-sub" id="k-avg-sub">จากเคสที่เสร็จแล้ว</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+
+    <!-- By Urgency -->
+    <div class="chart-card">
+      <div class="chart-title">📊 จำนวนเคสแยกตามความเร่งด่วน</div>
+      <div class="chart-sub">พร้อมเฉลี่ยวันซ่อมและอัตราผ่านเกณฑ์</div>
+      <div id="chartUrgency"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+    </div>
+
+    <!-- Status donut -->
+    <div class="chart-card">
+      <div class="chart-title">🟢 สัดส่วนสถานะการซ่อม</div>
+      <div class="chart-sub">ซ่อมเสร็จ · กำลังซ่อม</div>
+      <div id="chartStatus"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+    </div>
+
+    <!-- Monthly -->
+    <div class="chart-card full">
+      <div class="chart-title">📈 ใบแจ้งซ่อมรายเดือน (12 เดือนล่าสุด)</div>
+      <div class="chart-sub">แสดงจำนวนที่เสร็จ (เขียว) และกำลังซ่อม (ส้ม)</div>
+      <div id="chartMonthly"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+    </div>
+
+    <!-- By Equipment -->
+    <div class="chart-card">
+      <div class="chart-title">🖥️ อุปกรณ์ที่แจ้งซ่อมบ่อยที่สุด</div>
+      <div class="chart-sub">Top 6 ประเภทอุปกรณ์</div>
+      <div id="chartEquip"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+    </div>
+
+    <!-- By Dept -->
+    <div class="chart-card">
+      <div class="chart-title">🏢 แผนกที่แจ้งซ่อมมากที่สุด</div>
+      <div class="chart-sub">Top 8 ฝ่าย/แผนก พร้อมจำนวนวันเฉลี่ย</div>
+      <div id="chartDept"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+    </div>
+
+  </div>
+
+  <!-- Table: เกินเกณฑ์ -->
+  <div class="tbl-wrap">
+    <div class="tbl-hdr">
+      <h3>⚠️ รายการที่เกินเกณฑ์ KPI</h3>
+      <span class="tbl-hdr-sub" id="t-fail-count"></span>
+    </div>
+    <div id="tblFail"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+  </div>
+
+  <!-- Table: กำลังซ่อม -->
+  <div class="tbl-wrap">
+    <div class="tbl-hdr">
+      <h3>🔧 รายการที่กำลังดำเนินการ</h3>
+      <span class="tbl-hdr-sub" id="t-inprog-count"></span>
+    </div>
+    <div id="tblInprog"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+  </div>
+
+  <!-- Table: ทั้งหมด -->
+  <div class="tbl-wrap">
+    <div class="tbl-hdr">
+      <h3>📋 รายการทั้งหมด (ตามตัวกรอง)</h3>
+      <span class="tbl-hdr-sub" id="t-all-count"></span>
+    </div>
+    <div id="tblAll"><div class="loading-state"><span class="spinner-inline"></span>กำลังโหลด</div></div>
+  </div>
+
+</div>
+
+<script>
+/* ── CONFIG ── */
+var SK = 'itRepairScriptUrl';
+var KPI_LIMIT = {'สูง LV3':1,'กลาง LV2':3,'ต่ำ LV1':30};
+var C = {blue:'#1a56db',green:'#059669',red:'#dc2626',orange:'#d97706',purple:'#7c3aed',teal:'#0891b2',gray:'#9ca3af'};
+
+var allRows = [], filtered = [];
+
+/* ── INIT ── */
+document.getElementById('scriptUrl').value = localStorage.getItem(SK)||'';
+
+function saveAndLoad(){
+  localStorage.setItem(SK, document.getElementById('scriptUrl').value.trim());
+  loadData();
+}
+
+/* ── LOAD ── */
+async function loadData(){
+  var url = localStorage.getItem(SK);
+  if(!url){ setLoading('กรุณาระบุ Script URL ก่อน'); return; }
+  setLoading('กำลังโหลดข้อมูล...');
+  try{
+    var res = await fetch(url+'?action=getAll&t='+Date.now());
+    var data = await res.json();
+    allRows = data.rows || [];
+    buildFilters();
+    applyFilters();
+  }catch(err){
+    setLoading('❌ โหลดไม่ได้: '+err.message+' — ตรวจสอบ URL และ Deploy settings');
+  }
+}
+
+function setLoading(msg){
+  var ids=['chartUrgency','chartStatus','chartMonthly','chartEquip','chartDept','tblFail','tblInprog','tblAll'];
+  ids.forEach(function(id){ document.getElementById(id).innerHTML='<div class="loading-state">'+esc(msg)+'</div>'; });
+  ['k-total','k-pass','k-fail','k-inprog','k-avg'].forEach(function(id){ document.getElementById(id).textContent='—'; });
+}
+
+/* ── DATE HELPERS ── */
+function parseDate(s){
+  if(!s) return null;
+  s = s.trim();
+  // yyyy-mm-dd
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  // dd/mm/yy or dd/mm/yyyy
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if(m){
+    var y=+m[3];
+    if(y>2400) y-=543;
+    if(y<100) y+=(y>50?1900:2000);
+    return new Date(y, +m[2]-1, +m[1]);
+  }
+  var d=new Date(s); return isNaN(d)?null:d;
+}
+
+function computeDays(s1,s2){
+  var d1=parseDate(s1), d2=parseDate(s2);
+  if(!d1||!d2) return null;
+  var diff=Math.round((d2-d1)/86400000);
+  return diff<0?null:diff+1;
+}
+
+function kpiResult(days,urgency,status){
+  if(status!=='ซ่อมเสร็จ') return 'pending';
+  if(days===null) return 'pending';
+  return days<=(KPI_LIMIT[urgency]||30)?'pass':'fail';
+}
+
+function daysElapsed(s1){
+  // วันที่ผ่านไปจาก s1 จนถึงวันนี้ (สำหรับเคสที่ยังซ่อมอยู่)
+  var d1=parseDate(s1);
+  if(!d1) return null;
+  var d2=new Date(); d2.setHours(0,0,0,0);
+  var diff=Math.round((d2-d1)/86400000);
+  return diff<0?0:diff+1;
+}
+
+/* ── BUILD FILTERS ── */
+function buildFilters(){
+  // years from doc number ITMR-YY-NNN
+  var years={};
+  allRows.forEach(function(r){
+    var m=(r['เลขที่เอกสาร']||'').match(/ITMR-(\d{2})-/);
+    if(m) years[m[1]]=1;
+  });
+  var ys=document.getElementById('fYear');
+  while(ys.options.length>1) ys.remove(1);
+  Object.keys(years).sort().reverse().forEach(function(y){
+    var o=document.createElement('option'); o.value=y; o.textContent='พ.ศ. 25'+y; ys.appendChild(o);
+  });
+
+  // dept
+  var depts={};
+  allRows.forEach(function(r){ if(r['ฝ่าย/แผนก']) depts[r['ฝ่าย/แผนก']]=1; });
+  var ds=document.getElementById('fDept');
+  while(ds.options.length>1) ds.remove(1);
+  Object.keys(depts).sort().forEach(function(d){
+    var o=document.createElement('option'); o.value=d; o.textContent=d; ds.appendChild(o);
+  });
+}
+
+/* ── APPLY FILTERS ── */
+function applyFilters(){
+  var fY=document.getElementById('fYear').value;
+  var fM=document.getElementById('fMonth').value;
+  var fU=document.getElementById('fUrgency').value;
+  var fD=document.getElementById('fDept').value;
+
+  filtered = allRows.filter(function(r){
+    var docOk = !fY || (r['เลขที่เอกสาร']||'').indexOf('ITMR-'+fY+'-')===0;
+    var dateStr = r['วันที่แจ้งซ่อม']||'';
+    var monthOk = !fM || (function(){
+      var d=parseDate(dateStr);
+      if(!d) return false;
+      var mm=String(d.getMonth()+1).padStart(2,'0');
+      return mm===fM;
+    })();
+    var urgOk = !fU || r['ระดับความเร่งด่วน']===fU;
+    var deptOk = !fD || r['ฝ่าย/แผนก']===fD;
+    return docOk && monthOk && urgOk && deptOk;
+  });
+
+  renderAll();
+}
+
+/* ── RENDER ALL ── */
+function renderAll(){
+  renderKPICards();
+  renderUrgencyChart();
+  renderStatusDonut();
+  renderMonthlyChart();
+  renderEquipChart();
+  renderDeptChart();
+  renderTables();
+}
+
+/* ── KPI CARDS ── */
+function renderKPICards(){
+  var total=filtered.length;
+  var done=filtered.filter(function(r){return r['สถานะ']==='ซ่อมเสร็จ';});
+  var inprog=filtered.filter(function(r){return r['สถานะ']==='กำลังซ่อม';});
+  var daysArr=done.map(function(r){
+    // prefer sheet's จำนวนวัน field, fall back to compute
+    var dv=parseInt(r['จำนวนวัน']);
+    if(dv>0) return dv;
+    return computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+  }).filter(function(d){return d!==null&&!isNaN(d);});
+
+  var pass=filtered.filter(function(r){
+    var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+    return kpiResult(dv,r['ระดับความเร่งด่วน'],r['สถานะ'])==='pass';
+  }).length;
+  var fail=done.length-pass;
+  var avg=daysArr.length?(daysArr.reduce(function(a,b){return a+b},0)/daysArr.length).toFixed(1):'—';
+  var pct=total?Math.round(pass/total*100):0;
+
+  document.getElementById('k-total').textContent=total;
+  document.getElementById('k-total-sub').textContent=done.length+' เสร็จ · '+inprog.length+' กำลังซ่อม';
+  document.getElementById('k-pass').textContent=pass;
+  document.getElementById('k-pass-sub').textContent=pct+'% ของทั้งหมด';
+  document.getElementById('k-fail').textContent=fail;
+  document.getElementById('k-fail-sub').textContent=done.length?Math.round(fail/done.length*100)+'% ของที่เสร็จ':'—';
+  document.getElementById('k-inprog').textContent=inprog.length;
+  document.getElementById('k-inprog-sub').textContent=inprog.length?'รอดำเนินการ':'ไม่มีค้างอยู่ ✓';
+  document.getElementById('k-avg').textContent=avg==='—'?'—':avg+' วัน';
+  document.getElementById('k-avg-sub').textContent=daysArr.length?'จาก '+daysArr.length+' เคสที่เสร็จ':'ยังไม่มีข้อมูล';
+}
+
+/* ── URGENCY CHART ── */
+function renderUrgencyChart(){
+  var urgencies=['สูง LV3','กลาง LV2','ต่ำ LV1'];
+  var colors=[C.red,C.orange,C.green];
+  var labels=['🔴 สูง LV3','🟡 กลาง LV2','🟢 ต่ำ LV1'];
+  var limits=[1,3,30];
+  var stats=urgencies.map(function(u,i){
+    var rows=filtered.filter(function(r){return r['ระดับความเร่งด่วน']===u;});
+    var doneRows=rows.filter(function(r){return r['สถานะ']==='ซ่อมเสร็จ';});
+    var dArr=doneRows.map(function(r){
+      var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+      return dv;
+    }).filter(function(d){return d!==null&&!isNaN(d)&&d>0;});
+    var avg=dArr.length?(dArr.reduce(function(a,b){return a+b},0)/dArr.length).toFixed(1):null;
+    var pass=doneRows.filter(function(r){
+      var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+      return dv!==null&&dv<=limits[i];
+    }).length;
+    return {count:rows.length,done:doneRows.length,avg:avg,pass:pass,limit:limits[i]};
+  });
+  var maxC=Math.max.apply(null,stats.map(function(s){return s.count;}))||1;
+
+  var html='<div class="hbar-list">';
+  stats.forEach(function(s,i){
+    var w=Math.round(s.count/maxC*100);
+    var pct=s.done?Math.round(s.pass/s.done*100):null;
+    html+='<div class="hbar-row">'+
+      '<div class="hbar-lbl">'+labels[i]+'</div>'+
+      '<div class="hbar-track"><div class="hbar-fill" style="width:'+w+'%;background:'+colors[i]+'">'+(w>18?s.count+' เคส':'')+'</div></div>'+
+      '<div class="hbar-val">'+s.count+'</div>'+
+      '<div class="hbar-extra">'+(s.avg?'เฉลี่ย '+s.avg+'วัน':'-')+'</div>'+
+      '</div>';
+    if(s.done>0){
+      var pw=Math.round(s.pass/s.done*100);
+      html+='<div class="hbar-row" style="margin-top:-2px;margin-bottom:4px">'+
+        '<div class="hbar-lbl" style="font-size:.68rem;color:var(--gray-400)">ผ่านเกณฑ์ (≤'+s.limit+'วัน)</div>'+
+        '<div class="hbar-track" style="height:10px;border-radius:10px"><div class="hbar-fill" style="width:'+pw+'%;background:'+(pw>=80?C.green:pw>=50?C.orange:C.red)+';border-radius:10px"></div></div>'+
+        '<div class="hbar-val" style="font-size:.7rem">'+pw+'%</div>'+
+        '<div class="hbar-extra"></div>'+
+        '</div>';
+    }
+  });
+  html+='</div>';
+  document.getElementById('chartUrgency').innerHTML=html;
+}
+
+/* ── STATUS DONUT ── */
+function renderStatusDonut(){
+  var done=filtered.filter(function(r){return r['สถานะ']==='ซ่อมเสร็จ';}).length;
+  var inprog=filtered.length-done;
+  var total=filtered.length||1;
+  var dFrac=done/total;
+  var R=50, cx=64, cy=64, SW=20, circ=2*Math.PI*R;
+  var dArc=circ*dFrac, iArc=circ*(1-dFrac);
+  var svg='<svg width="128" height="128" viewBox="0 0 128 128">'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--gray-100)" stroke-width="'+SW+'"/>'+
+    (dArc>0.1?'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+C.green+'" stroke-width="'+SW+'" stroke-dasharray="'+dArc+' '+circ+'" stroke-dashoffset="'+(circ*.25)+'" stroke-linecap="butt"/>':'')+
+    (iArc>0.1?'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+C.orange+'" stroke-width="'+SW+'" stroke-dasharray="'+iArc+' '+circ+'" stroke-dashoffset="'+(circ*.25-dArc)+'" stroke-linecap="butt"/>':'')+
+    '<text x="'+cx+'" y="'+(cy-5)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#111" font-family="Sarabun">'+filtered.length+'</text>'+
+    '<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="10" fill="var(--gray-400)" font-family="Sarabun">รายการ</text>'+
+    '</svg>';
+  var legend='<div class="donut-legend">'+
+    '<div class="legend-row"><div class="legend-dot" style="background:'+C.green+'"></div><span class="legend-lbl">ซ่อมเสร็จ</span><span class="legend-val">'+done+' เคส ('+Math.round(dFrac*100)+'%)</span></div>'+
+    '<div class="legend-row"><div class="legend-dot" style="background:'+C.orange+'"></div><span class="legend-lbl">กำลังซ่อม</span><span class="legend-val">'+inprog+' เคส ('+Math.round((1-dFrac)*100)+'%)</span></div>'+
+    '<div class="legend-row" style="margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--gray-100)"><div class="legend-dot" style="background:'+C.green+'"></div><span class="legend-lbl">ผ่านเกณฑ์ KPI</span><span class="legend-val" id="donut-pass-val">—</span></div>'+
+    '<div class="legend-row"><div class="legend-dot" style="background:'+C.red+'"></div><span class="legend-lbl">เกินเกณฑ์ KPI</span><span class="legend-val" id="donut-fail-val">—</span></div>'+
+    '</div>';
+  document.getElementById('chartStatus').innerHTML='<div class="donut-wrap">'+svg+legend+'</div>';
+
+  // fill pass/fail
+  var pass=filtered.filter(function(r){
+    var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+    return kpiResult(dv,r['ระดับความเร่งด่วน'],r['สถานะ'])==='pass';
+  }).length;
+  var fail=done-pass;
+  var pv=document.getElementById('donut-pass-val');
+  var fv=document.getElementById('donut-fail-val');
+  if(pv) pv.textContent=pass+' เคส';
+  if(fv) fv.textContent=fail+' เคส';
+}
+
+/* ── MONTHLY CHART ── */
+function renderMonthlyChart(){
+  var now=new Date();
+  var months=[];
+  for(var i=11;i>=0;i--){
+    var d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({
+      key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),
+      label:String(d.getMonth()+1)+'/'+String(d.getFullYear()+543).slice(-2),
+      total:0, done:0
+    });
+  }
+  filtered.forEach(function(r){
+    var d=parseDate(r['วันที่แจ้งซ่อม']);
+    if(!d) return;
+    var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    var m=months.find(function(x){return x.key===k;});
+    if(m){ m.total++; if(r['สถานะ']==='ซ่อมเสร็จ') m.done++; }
+  });
+  var maxT=Math.max.apply(null,months.map(function(m){return m.total;}))||1;
+
+  var cols='';
+  months.forEach(function(m){
+    var hTotal=Math.round(m.total/maxT*88);
+    var hDone=m.total?Math.round(m.done/m.total*hTotal):0;
+    var hInprog=hTotal-hDone;
+    cols+='<div class="month-col">'+
+      '<div class="month-cnt">'+(m.total||'')+'</div>'+
+      '<div class="month-bars" style="height:88px">'+
+        (hInprog>0?'<div class="month-seg" style="height:'+hInprog+'px;background:'+C.orange+';border-radius:4px 4px 0 0"></div>':'')+
+        (hDone>0?'<div class="month-seg" style="height:'+hDone+'px;background:'+C.green+'"></div>':'')+
+        (hTotal===0?'<div style="height:4px;background:var(--gray-200);border-radius:2px"></div>':'')+
+      '</div>'+
+      '<div class="month-lbl">'+m.label+'</div>'+
+      '</div>';
+  });
+  var html='<div class="month-chart">'+cols+'</div>'+
+    '<div class="chart-legend">'+
+    '<span><span class="dot" style="background:'+C.green+'"></span>ซ่อมเสร็จ</span>'+
+    '<span><span class="dot" style="background:'+C.orange+'"></span>กำลังซ่อม</span>'+
+    '</div>';
+  document.getElementById('chartMonthly').innerHTML=html;
+}
+
+/* ── EQUIP CHART ── */
+function renderEquipChart(){
+  var counts={};
+  filtered.forEach(function(r){
+    var eq=(r['อุปกรณ์ที่แจ้งซ่อม']||'').split(',');
+    eq.forEach(function(e){
+      e=e.trim().split(':')[0].trim();
+      if(e) counts[e]=(counts[e]||0)+1;
+    });
+  });
+  var sorted=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,6);
+  if(!sorted.length){document.getElementById('chartEquip').innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>ไม่มีข้อมูล</p></div>';return;}
+  var max=counts[sorted[0]]||1;
+  var html='<div class="hbar-list">';
+  var palette=[C.blue,C.teal,C.purple,C.orange,C.green,C.red];
+  sorted.forEach(function(k,i){
+    var c=counts[k]; var w=Math.round(c/max*100);
+    html+='<div class="hbar-row">'+
+      '<div class="hbar-lbl" title="'+k+'">'+k+'</div>'+
+      '<div class="hbar-track"><div class="hbar-fill" style="width:'+w+'%;background:'+palette[i%palette.length]+'">'+(w>20?c+' เคส':'')+'</div></div>'+
+      '<div class="hbar-val">'+c+'</div>'+
+      '</div>';
+  });
+  html+='</div>';
+  document.getElementById('chartEquip').innerHTML=html;
+}
+
+/* ── DEPT CHART ── */
+function renderDeptChart(){
+  var map={};
+  filtered.forEach(function(r){
+    var d=r['ฝ่าย/แผนก'];
+    if(!d) return;
+    if(!map[d]) map[d]={count:0,days:[]};
+    map[d].count++;
+    var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+    if(dv!==null&&!isNaN(dv)&&dv>0) map[d].days.push(dv);
+  });
+  var sorted=Object.keys(map).sort(function(a,b){return map[b].count-map[a].count;}).slice(0,8);
+  if(!sorted.length){document.getElementById('chartDept').innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>ไม่มีข้อมูล</p></div>';return;}
+  var max=map[sorted[0]].count||1;
+  var html='<div class="hbar-list">';
+  sorted.forEach(function(k){
+    var s=map[k]; var w=Math.round(s.count/max*100);
+    var avg=s.days.length?(s.days.reduce(function(a,b){return a+b},0)/s.days.length).toFixed(1):null;
+    html+='<div class="hbar-row">'+
+      '<div class="hbar-lbl" title="'+k+'">'+k+'</div>'+
+      '<div class="hbar-track"><div class="hbar-fill" style="width:'+w+'%;background:'+C.teal+'">'+(w>22?s.count+' เคส':'')+'</div></div>'+
+      '<div class="hbar-val">'+s.count+'</div>'+
+      '<div class="hbar-extra">'+(avg?avg+'วัน':'-')+'</div>'+
+      '</div>';
+  });
+  html+='</div>';
+  document.getElementById('chartDept').innerHTML=html;
+}
+
+/* ── TABLES ── */
+function renderTables(){
+  // fail
+  var fails=filtered.filter(function(r){
+    var dv=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+    return kpiResult(dv,r['ระดับความเร่งด่วน'],r['สถานะ'])==='fail';
+  });
+  document.getElementById('t-fail-count').textContent=fails.length+' รายการ';
+  document.getElementById('tblFail').innerHTML=fails.length
+    ?buildTable(fails)
+    :'<div class="empty-state"><div class="empty-icon">✅</div><p>ไม่มีรายการที่เกินเกณฑ์</p></div>';
+
+  // inprog
+  var inprogRows=filtered.filter(function(r){return r['สถานะ']==='กำลังซ่อม';});
+  document.getElementById('t-inprog-count').textContent=inprogRows.length+' รายการ';
+  document.getElementById('tblInprog').innerHTML=inprogRows.length
+    ?buildTable(inprogRows,true)
+    :'<div class="empty-state"><div class="empty-icon">✅</div><p>ไม่มีรายการค้าง</p></div>';
+
+  // all
+  document.getElementById('t-all-count').textContent=filtered.length+' รายการ';
+  document.getElementById('tblAll').innerHTML=filtered.length
+    ?buildTable(filtered.slice().reverse())
+    :'<div class="empty-state"><div class="empty-icon">📭</div><p>ไม่มีข้อมูล</p></div>';
+}
+
+function buildTable(rows, showElapsed){
+  var html='<table><thead><tr>'+
+    '<th>เลขที่เอกสาร</th><th>ผู้แจ้งซ่อม</th><th>แผนก</th>'+
+    '<th>วันที่แจ้ง</th><th>อุปกรณ์</th><th>ความเร่งด่วน</th>'+
+    '<th>สถานะ</th><th>วันที่เสร็จ</th><th>จำนวนวัน</th><th>เกณฑ์ KPI</th>'+
+    (showElapsed?'<th>วันที่ผ่านไปแล้ว</th>':'')+
+    '</tr></thead><tbody>';
+
+  rows.forEach(function(r){
+    var urgency=r['ระดับความเร่งด่วน']||'';
+    var status=r['สถานะ']||'';
+    var finDate=r['วันที่แล้วเสร็จ']||'';
+    var days=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],finDate);
+    var limit=KPI_LIMIT[urgency]||30;
+    var res=kpiResult(days,urgency,status);
+    var elapsed=showElapsed?daysElapsed(r['วันที่แจ้งซ่อม']):null;
+
+    var uCls=urgency.includes('LV3')?'b-lv3':urgency.includes('LV2')?'b-lv2':'b-lv1';
+    var uLbl=urgency.includes('LV3')?'🔴 สูง':urgency.includes('LV2')?'🟡 กลาง':'🟢 ต่ำ';
+    var sBadge=status==='ซ่อมเสร็จ'?'<span class="badge b-done">✅ เสร็จ</span>':'<span class="badge b-inprog">🔧 กำลังซ่อม</span>';
+    var kpiB=res==='pass'?'<span class="badge b-pass">✅ ผ่าน</span>':res==='fail'?'<span class="badge b-fail">❌ เกิน</span>':'<span class="badge b-pend">⏳ รอ</span>';
+    var dayCls=days===null?'':days<=limit?'days-ok':days<=limit*2?'days-warn':'days-over';
+    var elCls=elapsed===null?'':elapsed<=limit?'days-ok':elapsed<=limit*2?'days-warn':'days-over';
+
+    html+='<tr>'+
+      '<td><span class="doc-num">'+e(r['เลขที่เอกสาร'])+'</span></td>'+
+      '<td><div class="cell-sm">'+e(r['ชื่อผู้แจ้งซ่อม'])+'</div></td>'+
+      '<td><div class="cell-sm">'+e(r['ฝ่าย/แผนก'])+'</div></td>'+
+      '<td style="white-space:nowrap;font-size:.75rem">'+e(r['วันที่แจ้งซ่อม'])+'</td>'+
+      '<td><div class="cell-sm">'+e(r['อุปกรณ์ที่แจ้งซ่อม'])+'</div></td>'+
+      '<td><span class="badge '+uCls+'">'+uLbl+'</span></td>'+
+      '<td>'+sBadge+'</td>'+
+      '<td style="font-size:.74rem;white-space:nowrap;color:var(--gray-400)">'+e(finDate||'—')+'</td>'+
+      '<td style="text-align:center"><span class="'+dayCls+'">'+(days!==null?days+' วัน':'—')+'</span></td>'+
+      '<td>'+kpiB+'<span style="font-size:.67rem;color:var(--gray-400);margin-left:3px">(≤'+limit+'วัน)</span></td>'+
+      (showElapsed?'<td style="text-align:center"><span class="'+elCls+'">'+(elapsed!==null?elapsed+' วัน':'—')+'</span></td>':'')+
+      '</tr>';
+  });
+  return html+'</tbody></table>';
+}
+
+/* ── EXPORT CSV ── */
+function exportCSV(){
+  if(!filtered.length){alert('ไม่มีข้อมูล');return;}
+  var heads=['เลขที่เอกสาร','ชื่อผู้แจ้งซ่อม','ฝ่าย/แผนก','วันที่แจ้งซ่อม',
+    'อุปกรณ์ที่แจ้งซ่อม','ยี่ห้อ/รุ่น','ระดับความเร่งด่วน','สถานะ',
+    'วันที่แล้วเสร็จ','จำนวนวัน','เกณฑ์ KPI (วัน)','ผล KPI',
+    'ชื่อช่างผู้ซ่อม','ผลการตรวจเช็ค/ซ่อม'];
+  var csv='\uFEFF'+heads.join(',')+'\n';
+  filtered.forEach(function(r){
+    var days=parseInt(r['จำนวนวัน'])||computeDays(r['วันที่แจ้งซ่อม'],r['วันที่แล้วเสร็จ']);
+    var res=kpiResult(days,r['ระดับความเร่งด่วน'],r['สถานะ']);
+    var resTh=res==='pass'?'ผ่าน':res==='fail'?'เกินเกณฑ์':'รอดำเนินการ';
+    csv+=heads.map(function(h){
+      if(h==='จำนวนวัน') return days!=null?days:'';
+      if(h==='เกณฑ์ KPI (วัน)') return KPI_LIMIT[r['ระดับความเร่งด่วน']]||30;
+      if(h==='ผล KPI') return resTh;
+      return '"'+(r[h]||'').replace(/"/g,'""')+'"';
+    }).join(',')+'\n';
+  });
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='KPI_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+function e(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function esc(s){return e(s);}
+
+loadData();
+</script>
+</body>
+</html>

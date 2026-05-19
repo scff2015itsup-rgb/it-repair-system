@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM-IT-03 — ส่วนที่ 2 สำหรับช่าง</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a56db;--primary-dark:#1340a8;--primary-light:#e8f0fe;
+  --success:#059669;--success-light:#d1fae5;--success-border:#6ee7b7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;
+  --border:#e5e7eb;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+}
+body{font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#f0f4ff,#fafbff 50%,#f5f0ff);min-height:100vh;padding:2rem 1rem;color:var(--gray-900);line-height:1.6}
+.page-wrapper{max-width:760px;margin:0 auto}
+.nav-row{margin-bottom:1.25rem}
+.nav-link{display:inline-flex;align-items:center;gap:6px;background:white;color:var(--gray-700);font-size:.82rem;font-weight:600;padding:5px 14px;border-radius:20px;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.nav-link:hover{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.header{text-align:center;margin-bottom:1.5rem}
+.header-badge{display:inline-block;background:#fef9c3;color:#a16207;font-size:12px;font-weight:600;padding:4px 14px;border-radius:20px;letter-spacing:.5px;margin-bottom:.75rem;border:1px solid #fcd34d}
+.header h1{font-size:1.5rem;font-weight:700;color:var(--gray-900);margin-bottom:.3rem}
+.header p{color:var(--gray-500);font-size:.9rem}
+
+/* Part 1 Summary */
+.part1-card{background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 100%);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;color:white;box-shadow:0 4px 20px rgba(30,58,138,.3)}
+.part1-card .part1-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.7);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.part1-card .part1-title::before,.part1-card .part1-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.2)}
+.part1-doc{font-size:1.4rem;font-weight:700;font-family:monospace;letter-spacing:1px;margin-bottom:1rem;color:#93c5fd}
+.part1-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.part1-item .part1-item-label{font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:2px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.part1-item .part1-item-val{font-size:.9rem;color:white;font-weight:500}
+.part1-item.full{grid-column:1/-1}
+.urgency-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:20px;font-size:.8rem;font-weight:700}
+.urg-high{background:rgba(220,38,38,.25);color:#fca5a5;border:1px solid rgba(220,38,38,.4)}
+.urg-med{background:rgba(245,158,11,.25);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
+.urg-low{background:rgba(34,197,94,.25);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+
+.form-card{background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-md);overflow:hidden;margin-bottom:1.5rem}
+.card-header{background:linear-gradient(135deg,#d97706,#b45309);padding:1rem 1.5rem;display:flex;align-items:center;gap:10px}
+.card-header-icon{width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.card-header-icon svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-header h2{color:white;font-size:1rem;font-weight:600}
+.card-header p{color:rgba(255,255,255,.75);font-size:.8rem}
+.card-body{padding:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.85rem;font-weight:600;color:var(--gray-700)}
+.req{color:var(--danger);font-size:.9rem}
+.form-group input,.form-group select,.form-group textarea{font-family:'Sarabun',sans-serif;font-size:.95rem;padding:.6rem .85rem;border:1.5px solid var(--gray-200);border-radius:8px;background:var(--gray-50);color:var(--gray-900);transition:all .2s;outline:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#d97706;background:white;box-shadow:0 0 0 3px rgba(217,119,6,.1)}
+.form-group textarea{resize:vertical;min-height:80px}
+.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#d97706;margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:2px solid #fef3c7}
+
+/* Result options */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.result-option{position:relative}
+.result-option input[type=radio]{position:absolute;opacity:0}
+.result-option label{display:flex;align-items:flex-start;gap:10px;padding:.85rem 1rem;border:1.5px solid var(--gray-200);border-radius:10px;background:var(--gray-50);cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--gray-700);line-height:1.4}
+.result-option label:hover{border-color:#d97706;background:#fffbeb}
+.result-option input:checked+label{border-color:#d97706;background:#fffbeb;font-weight:600;color:#92400e}
+.result-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.result-text strong{display:block;font-size:.88rem}
+.result-text span{font-size:.78rem;color:var(--gray-500);font-weight:400}
+.result-option input:checked+label .result-text span{color:#b45309}
+
+/* Conditional sections */
+.cond-section{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem;display:none}
+.cond-section.show{display:block}
+.cond-section-title{font-size:.8rem;font-weight:700;color:#92400e;margin-bottom:.75rem}
+
+.btn-submit{width:100%;padding:.9rem;background:linear-gradient(135deg,#d97706,#b45309);color:white;border:none;border-radius:10px;font-family:'Sarabun',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(217,119,6,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(217,119,6,.35)}
+.btn-submit:disabled{background:var(--gray-300);color:var(--gray-500);cursor:not-allowed;box-shadow:none;transform:none}
+.alert{border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;display:none;align-items:flex-start;gap:10px;font-size:.9rem}
+.alert.show{display:flex}
+.alert-success{background:var(--success-light);border:1.5px solid var(--success-border);color:#065f46}
+.alert-error{background:var(--danger-light);border:1.5px solid #fca5a5;color:#991b1b}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn-submit.loading .spinner{display:block}
+.btn-submit.loading .btn-text{display:none}
+.loading-card{text-align:center;padding:3rem;background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.spinner-lg{display:inline-block;width:32px;height:32px;border:3px solid var(--gray-200);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.form-row,.result-grid{grid-template-columns:1fr}.part1-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="nav-row">
+    <span class="nav-link" onclick="history.back()">← กลับรายการซ่อม</span>
+  </div>
+
+  <div class="header">
+    <div class="header-badge">⚙️ สำหรับช่างผู้ซ่อม</div>
+    <h1>บันทึกผลการซ่อม</h1>
+    <p>ส่วนที่ 2 — กรอกผลการตรวจเช็คและซ่อม</p>
+  </div>
+
+  <div id="part1Summary" class="loading-card">
+    <div class="spinner-lg"></div>
+    <p style="margin-top:1rem;color:var(--gray-500);font-size:.9rem">กำลังโหลดข้อมูลใบแจ้งซ่อม...</p>
+  </div>
+
+  <form id="techForm" novalidate style="display:none">
+
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-header-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div><h2>ผลการตรวจเช็ค / ซ่อม</h2><p>เลือกผลลัพธ์การซ่อมและกรอกรายละเอียด</p></div>
+      </div>
+      <div class="card-body">
+
+        <div class="section-label">ผลการดำเนินการ <span class="req">*</span></div>
+        <div class="result-grid">
+          <div class="result-option">
+            <input type="radio" id="res-done" name="result" value="ดำเนินการซ่อมแล้วเสร็จ">
+            <label for="res-done">
+              <span class="result-icon">✅</span>
+              <span class="result-text"><strong>ซ่อมแล้วเสร็จ</strong><span>ดำเนินการซ่อมสำเร็จ</span></span>
+            </label>
+          </div>
+          <div class="result-option">
+            <input type="radio" id="res-pending" name="result" value="รอดำเนินการ/ยังไม่แล้วเสร็จ">
+            <label for="res-pending">
+              <span class="result-icon">⏳</span>
+              <span class="result-text"><strong>รอดำเนินการ</strong><span>ยังไม่แล้วเสร็จ</span></span>
+            </label>
+          </div>
+          <div class="result-option">
+            <input type="radio" id="res-warranty" name="result" value="ส่งซ่อมร้านค้า/บริษัท (ในประกัน)">
+            <label for="res-warranty">
+              <span class="result-icon">🏪</span>
+              <span class="result-text"><strong>ส่งเคลมประกัน</strong><span>ส่งร้านค้า/บริษัท (ในประกัน)</span></span>
+            </label>
+          </div>
+          <div class="result-option">
+            <input type="radio" id="res-nowarranty" name="result" value="ส่งซ่อมร้านค้า/บริษัท (นอกประกัน)">
+            <label for="res-nowarranty">
+              <span class="result-icon">🔩</span>
+              <span class="result-text"><strong>ส่งซ่อมภายนอก</strong><span>ส่งร้านค้า/บริษัท (นอกประกัน)</span></span>
+            </label>
+          </div>
+          <div class="result-option">
+            <input type="radio" id="res-replace" name="result" value="สั่งซื้อ/เปลี่ยนอุปกรณ์">
+            <label for="res-replace">
+              <span class="result-icon">🔄</span>
+              <span class="result-text"><strong>เปลี่ยนอุปกรณ์</strong><span>สั่งซื้อ/เปลี่ยนอุปกรณ์ใหม่</span></span>
+            </label>
+          </div>
+          <div class="result-option">
+            <input type="radio" id="res-writeoff" name="result" value="ไม่สามารถซ่อมได้/ตัดจำหน่าย">
+            <label for="res-writeoff">
+              <span class="result-icon">❌</span>
+              <span class="result-text"><strong>ตัดจำหน่าย</strong><span>ไม่สามารถซ่อมได้</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Conditional: ซ่อมแล้วเสร็จ -->
+        <div class="cond-section" id="cond-done">
+          <div class="cond-section-title">📋 รายละเอียดการซ่อมที่เสร็จแล้ว</div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>รายละเอียดการแก้ไข <span class="req">*</span></label>
+              <textarea id="repairDetail" placeholder="อธิบายสิ่งที่ดำเนินการแก้ไข..." rows="3"></textarea>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>วันที่ดำเนินการแล้วเสร็จ</label>
+              <input type="date" id="completionDate">
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditional: ส่งร้าน -->
+        <div class="cond-section" id="cond-shop">
+          <div class="cond-section-title">🏪 ข้อมูลการส่งซ่อม/เคลม</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ร้านค้า / บริษัทที่ส่ง</label>
+              <input type="text" id="shopName" placeholder="ระบุชื่อร้านค้าหรือบริษัท">
+            </div>
+            <div class="form-group">
+              <label>วันที่ส่ง</label>
+              <input type="date" id="sendDate">
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditional: เปลี่ยนอุปกรณ์ -->
+        <div class="cond-section" id="cond-replace">
+          <div class="cond-section-title">🔄 ข้อมูลอุปกรณ์ที่เปลี่ยน</div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>อุปกรณ์ที่ต้องเปลี่ยน</label>
+              <input type="text" id="replaceItem" placeholder="ระบุอุปกรณ์ที่เปลี่ยน">
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditional: ตัดจำหน่าย -->
+        <div class="cond-section" id="cond-writeoff">
+          <div class="cond-section-title">❌ ข้อมูลการตัดจำหน่าย</div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>เลขทรัพย์สินที่ตัดจำหน่าย</label>
+              <input type="text" id="writeoffNum" placeholder="ระบุเลขทรัพย์สิน">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-header-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div><h2>ข้อมูลช่างผู้ดูแล</h2><p>กรอกชื่อช่างผู้ตรวจเช็คและซ่อม</p></div>
+      </div>
+      <div class="card-body">
+        <div class="form-row full">
+          <div class="form-group">
+            <label>ชื่อ-สกุล ช่างผู้ซ่อม <span class="req">*</span></label>
+            <input type="text" id="techName" placeholder="เช่น นายสมศักดิ์ ช่างดี">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">
+      <div class="spinner"></div>
+      <span class="btn-text">💾 บันทึกผลการซ่อม</span>
+    </button>
+
+    <div class="alert alert-success" id="alertSuccess" style="display:none">
+      <div>✅</div>
+      <div><strong>บันทึกสำเร็จ!</strong><br><span id="successMsg"></span></div>
+    </div>
+    <div class="alert alert-error" id="alertError" style="display:none">
+      <div>❌</div>
+      <div><strong>เกิดข้อผิดพลาด</strong><br><span id="errorMsg"></span></div>
+    </div>
+  </form>
+
+</div>
+<script>
+  var SCRIPT_URL_KEY = 'itRepairScriptUrl';
+  var docNum = new URLSearchParams(window.location.search).get('doc');
+  var rowData = {};
+
+  async function loadPart1() {
+    var url = localStorage.getItem(SCRIPT_URL_KEY);
+    if (!url || !docNum) {
+      document.getElementById('part1Summary').innerHTML = '<p style="color:#dc2626;text-align:center;padding:2rem">ไม่พบข้อมูล กรุณากลับไปที่รายการซ่อม</p>';
+      return;
+    }
+    try {
+      var res = await fetch(url + '?action=getRow&docNum=' + encodeURIComponent(docNum));
+      var data = await res.json();
+      if (data.row) {
+        rowData = data.row;
+        renderPart1(data.row);
+        document.getElementById('techForm').style.display = 'block';
+      } else {
+        document.getElementById('part1Summary').innerHTML = '<p style="color:#dc2626;text-align:center;padding:2rem">ไม่พบเลขที่เอกสาร: '+docNum+'</p>';
+      }
+    } catch(e) {
+      document.getElementById('part1Summary').innerHTML = '<p style="color:#dc2626;text-align:center;padding:2rem">โหลดข้อมูลไม่ได้: '+e.message+'</p>';
+    }
+  }
+
+  function renderPart1(r) {
+    var urgClass = r['ระดับความเร่งด่วน'].includes('LV3') ? 'urg-high' : r['ระดับความเร่งด่วน'].includes('LV2') ? 'urg-med' : 'urg-low';
+    var urgIcon = r['ระดับความเร่งด่วน'].includes('LV3') ? '🔴' : r['ระดับความเร่งด่วน'].includes('LV2') ? '🟡' : '🟢';
+
+    document.getElementById('part1Summary').outerHTML = '<div class="part1-card" id="part1Summary">' +
+      '<div class="part1-title">ส่วนที่ 1 — ข้อมูลผู้แจ้งซ่อม</div>' +
+      '<div class="part1-doc">' + esc(r['เลขที่เอกสาร']) + '</div>' +
+      '<div class="part1-grid">' +
+        '<div class="part1-item"><div class="part1-item-label">ผู้แจ้งซ่อม</div><div class="part1-item-val">' + esc(r['ชื่อผู้แจ้งซ่อม']) + '</div></div>' +
+        '<div class="part1-item"><div class="part1-item-label">ฝ่าย/แผนก</div><div class="part1-item-val">' + esc(r['ฝ่าย/แผนก']) + '</div></div>' +
+        '<div class="part1-item"><div class="part1-item-label">วันที่แจ้งซ่อม</div><div class="part1-item-val">' + esc(r['วันที่แจ้งซ่อม']) + '</div></div>' +
+        '<div class="part1-item"><div class="part1-item-label">ความเร่งด่วน</div><div class="part1-item-val"><span class="urgency-pill '+urgClass+'">' + urgIcon + ' ' + esc(r['ระดับความเร่งด่วน']) + '</span></div></div>' +
+        '<div class="part1-item"><div class="part1-item-label">อุปกรณ์</div><div class="part1-item-val">' + esc(r['อุปกรณ์ที่แจ้งซ่อม']) + '</div></div>' +
+        '<div class="part1-item"><div class="part1-item-label">ยี่ห้อ/รุ่น</div><div class="part1-item-val">' + esc(r['ยี่ห้อ/รุ่น']) + '</div></div>' +
+        '<div class="part1-item full"><div class="part1-item-label">อาการ/ปัญหา</div><div class="part1-item-val">' + esc(r['อาการ/ปัญหา']) + '</div></div>' +
+        (r['เลขทรัพย์สิน/SN'] ? '<div class="part1-item full"><div class="part1-item-label">เลขทรัพย์สิน/SN</div><div class="part1-item-val" style="font-family:monospace">' + esc(r['เลขทรัพย์สิน/SN']) + '</div></div>' : '') +
+      '</div></div>';
+  }
+
+  // Show/hide conditional sections
+  document.querySelectorAll('input[name="result"]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      document.getElementById('cond-done').classList.remove('show');
+      document.getElementById('cond-shop').classList.remove('show');
+      document.getElementById('cond-replace').classList.remove('show');
+      document.getElementById('cond-writeoff').classList.remove('show');
+
+      var v = this.value;
+      if (v.includes('แล้วเสร็จ')) document.getElementById('cond-done').classList.add('show');
+      if (v.includes('ร้านค้า')) document.getElementById('cond-shop').classList.add('show');
+      if (v.includes('เปลี่ยนอุปกรณ์')) document.getElementById('cond-replace').classList.add('show');
+      if (v.includes('ตัดจำหน่าย')) document.getElementById('cond-writeoff').classList.add('show');
+    });
+  });
+
+  document.getElementById('techForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var url = localStorage.getItem(SCRIPT_URL_KEY);
+    var result = document.querySelector('input[name="result"]:checked');
+    var techName = document.getElementById('techName').value.trim();
+
+    if (!result || !techName) {
+      showAlert('error','กรุณาเลือกผลการดำเนินการและกรอกชื่อช่าง');
+      return;
+    }
+
+    var payload = {
+      action: 'updateTechPart',
+      docNum: docNum,
+      'ผลการตรวจเช็ค': result.value,
+      'รายละเอียดการแก้ไข': document.getElementById('repairDetail').value.trim(),
+      'วันที่แล้วเสร็จ': document.getElementById('completionDate').value,
+      'ร้านค้าบริษัท': document.getElementById('shopName').value.trim(),
+      'วันที่ส่งซ่อม': document.getElementById('sendDate').value,
+      'อุปกรณ์ที่เปลี่ยน': document.getElementById('replaceItem').value.trim(),
+      'เลขทรัพย์สินตัดจำหน่าย': document.getElementById('writeoffNum').value.trim(),
+      'ชื่อช่างผู้ซ่อม': techName
+    };
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.classList.add('loading');
+    hideAlerts();
+
+    try {
+      await fetch(url, {
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      showAlert('success','บันทึกผลการซ่อม '+docNum+' สำเร็จแล้ว สถานะเปลี่ยนเป็น "ซ่อมเสร็จ"');
+      btn.textContent = '✅ บันทึกสำเร็จ';
+    } catch(err) {
+      showAlert('error','เกิดข้อผิดพลาด: '+err.message);
+      btn.disabled=false; btn.classList.remove('loading');
+    }
+  });
+
+  function showAlert(type,msg) {
+    hideAlerts();
+    if (type==='success') { document.getElementById('successMsg').textContent=msg; document.getElementById('alertSuccess').style.display='flex'; }
+    else { document.getElementById('errorMsg').textContent=msg; document.getElementById('alertError').style.display='flex'; }
+  }
+  function hideAlerts() {
+    document.getElementById('alertSuccess').style.display='none';
+    document.getElementById('alertError').style.display='none';
+  }
+  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+  document.getElementById('completionDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('sendDate').value = new Date().toISOString().split('T')[0];
+  loadPart1();
+</script>
+</body>
+</html>
